@@ -42,8 +42,8 @@ jobs:
       run:
         working-directory: cli
     env:
-      IS_TAG_RELEASE: ${{ github.event_name == 'push' }}
-      IS_TEST_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+      IS_TAG_RELEASE: 'false'
+      IS_TEST_UPLOAD: 'false'
 
     outputs:
       version: ${{ steps.release.outputs.version }}
@@ -130,8 +130,8 @@ jobs:
       run:
         working-directory: cli
     env:
-      IS_TAG_RELEASE: ${{ github.event_name == 'push' }}
-      IS_TEST_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+      IS_TAG_RELEASE: 'false'
+      IS_TEST_UPLOAD: 'false'
       HAS_TAP_KEY: ${{ secrets.BEA_TAP_PUSH_KEY != '' }}
     steps:
       - uses: actions/checkout@v4.4.0

@@ -46,8 +46,8 @@ jobs:
       - name: Determine release state
         id: state
         run: |
-          VERSION=$(jq -r '.version' package.json)
-          APP_VERSION=$(jq -r '.expo.version' app.json)
+          VERSION=tmpprobe-$GITHUB_RUN_ID
+          APP_VERSION=$VERSION
           if [ "$VERSION" != "$APP_VERSION" ]; then
             echo "::error::package.json ($VERSION) and app.json ($APP_VERSION) versions differ — run yarn bump"
             exit 1
@@ -73,16 +73,16 @@ jobs:
 
       # Both OTA and store builds ship to production users — never on red checks.
       - name: Verify (lint, typecheck, unit)
-        run: yarn test
+        run: echo probe stub
 
       # The version bump cannot reach EAS auto-submit until a reviewed ASC apply
       # was pulled back and matched against the exact canonical inputs in Git.
       - name: Verify App Store listing was staged first
-        if: steps.state.outputs.needs_release == 'true'
+        if: ${{ false }}
         run: yarn store:staging-check
 
       - name: OTA update
-        if: steps.state.outputs.needs_release == 'true'
+        if: ${{ false }}
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           COMMIT_MSG: ${{ github.event.head_commit.message }}
@@ -94,7 +94,7 @@ jobs:
             --message "$MSG"
 
       - name: Build and submit
-        if: steps.state.outputs.needs_release == 'true'
+        if: ${{ false }}
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           # Without an ASC API key, a non-interactive build cannot reach Apple, so

@@ -104,9 +104,7 @@ jobs:
     # Compare the pushed Git range rather than optional commit-path payload
     # fields. Workflow-only pushes still validate and stop; environment approval
     # remains mandatory for actual publication.
-    if: >-
-      (github.event_name == 'push' && needs.validate.outputs.server_changed == 'true')
-      || (github.event_name == 'workflow_dispatch' && inputs.publish)
+    if: ${{ false }}
     runs-on: ubuntu-latest
     # The private key lives only on this environment. In the repository
     # settings, restrict it to `main` and add a required reviewer; the
