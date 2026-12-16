@@ -14,7 +14,7 @@ name: Release (mobile)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "mobile/**"
       - ".github/workflows/deploy.yml"

@@ -19,7 +19,7 @@ name: Publish (mcp registry)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "backend-cluster/backend-v2/server.json"
       - ".github/workflows/publish-mcp-registry.yml"

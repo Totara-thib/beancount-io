@@ -4,7 +4,7 @@ name: CI (repo rules)
 # independence, GPL containment, no tracked or cited scratch, the ADR index.
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
   pull_request:
     branches: [main]
 

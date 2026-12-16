@@ -2,7 +2,7 @@ name: CI (ledger)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "backend-cluster/ledger/**"
       - ".github/workflows/ci-ledger.yml"

@@ -2,7 +2,7 @@ name: CI (authz model)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "backend-cluster/backend-v2/authz/**"
       - ".github/workflows/ci-authz-model.yml"

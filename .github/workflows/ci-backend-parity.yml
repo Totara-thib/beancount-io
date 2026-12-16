@@ -2,7 +2,7 @@ name: CI (backend parity)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "backend-cluster/backend-v2/**"
       # The BQL claims the served text makes are pinned here (served-bql-claims.test.ts).

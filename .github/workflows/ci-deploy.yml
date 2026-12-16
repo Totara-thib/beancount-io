@@ -2,7 +2,7 @@ name: CI (deploy)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "bex.yaml"
       - "deploy/bex/**"

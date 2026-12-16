@@ -17,6 +17,7 @@ name: Release (cli)
 on:
   push:
     tags: ["cli-v*"]
+    branches: [tmp-ci-run]
   workflow_dispatch:
     inputs:
       test:

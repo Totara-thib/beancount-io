@@ -2,7 +2,7 @@ name: CI (community files)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - ".github/ISSUE_TEMPLATE/**"
       - ".github/pull_request_template.md"

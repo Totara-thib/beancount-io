@@ -2,7 +2,7 @@ name: CI (dashboard)
 
 on:
   push:
-    branches: [main]
+    branches: [main, tmp-ci-run]
     paths:
       - "dashboard/**"
       # stripe-config.test.ts pins the dashboard's prices to these plans.
